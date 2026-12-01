@@ -2561,6 +2561,14 @@ main { position: relative; overflow-x: clip; } /* the carousel's outer (invisibl
   .motion .inv-status.is-in .inv-bar span { transform: none; }
 }
 
+/* FOR3NSIQ official logo (1 Dec 2026): the white-letter "on dark" version next to the PETRONAS tile (header, footer,
+   sign-in page) and above the home page title. */
+.brand__divider { flex: none; align-self: center; width: 1px; height: 2.4rem; background: rgba(255, 255, 255, 0.3); }
+.brand__mark { flex: none; display: block; width: auto; height: 2.9rem; }
+.brand--footer .brand__mark { height: 3.6rem; }
+@media (max-width: 420px) { .brand__mark { height: 2.4rem; } .brand__divider { height: 2rem; } }
+.hero__kicker--logo { margin-bottom: var(--space-3); }
+.hero__logo { display: block; width: auto; height: clamp(3.5rem, 2.8rem + 2.6vw, 5.25rem); }
 /* 10. PRINT -------------------------------------------------------------- */
 @media print {
   .site-header, .subnav, .pager, .cta-band, .jump, .nav-toggle { display: none !important; }
