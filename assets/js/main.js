@@ -35,6 +35,8 @@
     'p2b-targets': 'p2b3a-targets', 'p3a-targets': 'p2b3a-targets', 'p2b-workflow': 'p2b3a-how', 'p3a-how': 'p2b3a-how',
     'p2b-agents': 'p2b3a-agents', 'p3a-models': 'p2b3a-models', 'p2b-delivers': 'p2b3a-delivers', 'p3a-delivers': 'p2b3a-delivers',
     'p2b-timeline': 'p2b3a-timeline', 'p3a-timeline': 'p2b3a-timeline', 'p4a-shift': 'p4a-upd', 'p4a-value': 'p4a-prevent',
+    // 4A KPI 2 (inventory optimisation) was removed on 4 Dec 2026 until its work starts; links land on Values
+    'p4a-spares': 'p4a-targets',
     // Infrastructure and HSE & PSM were "supporting solutions"; they are now Projects 1 and 5
     'solution-gai': 'project-1', 'solution-hse': 'project-5',
     // The 6A "opportunity pool" section and its 2 pop-ups were removed (19 Nov 2026); links land on KPI 1 instead
