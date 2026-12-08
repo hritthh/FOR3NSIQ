@@ -63,6 +63,8 @@
 
   function showPage(page) {
     if (page === current) return false;
+    // A video left playing on the page being closed would keep its sound going: pause it.
+    $all('video', current).forEach(function (v) { v.pause(); });
     var from = PROJECT_ORDER.indexOf(current.id);
     var to = PROJECT_ORDER.indexOf(page.id);
     var betweenProjects = from > -1 && to > -1;
