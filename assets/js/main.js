@@ -32,7 +32,7 @@
     'solution-maintenance': 'project-4a', 'solution-production': 'project-6a', 'solution-workprocess': 'project-7',
     // 2B and 3A now share one page: their old page and section links land on it
     'project-2b': 'project-2b-3a', 'project-3a': 'project-2b-3a',
-    'p2b-targets': 'p2b3a-targets', 'p3a-targets': 'p2b3a-targets', 'p2b-workflow': 'p2b3a-how', 'p3a-how': 'p2b3a-how',
+    'p2b-targets': 'p2b3a-targets', 'p3a-targets': 'p2b3a-targets', 'p2b-workflow': 'p2b3a-leadtime', 'p3a-how': 'p2b3a-leadtime', 'p2b3a-how': 'p2b3a-leadtime', 'p2b3a-process': 'p2b3a-leadtime',
     'p2b-agents': 'p2b3a-agents', 'p3a-models': 'p2b3a-models', 'p2b-delivers': 'p2b3a-delivers', 'p3a-delivers': 'p2b3a-delivers',
     'p2b-timeline': 'p2b3a-timeline', 'p3a-timeline': 'p2b3a-timeline', 'p4a-shift': 'p4a-upd', 'p4a-value': 'p4a-prevent',
     // 4A KPI 2 (inventory optimisation) was removed on 4 Dec 2026 until its work starts; links land on Values

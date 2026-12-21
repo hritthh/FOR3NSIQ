@@ -675,11 +675,12 @@ button { font: inherit; color: inherit; }
 .impact-card__tag .icon { transition: transform var(--dur-fast) var(--ease-out); }
 .impact-card:hover .impact-card__tag .icon { transform: translateX(3px); }
 /* Value proposition (targets band): one framed panel per project group, each with its project code(s) and
-   its own accent (--acc): 2B & 3A teal, 4A lavender, 6A mist (logo palette). Desktop: 2B & 3A across the
-   top (3 cards); 4A (1 card) and 6A (2 cards) underneath, so every card sits on the same 3-column grid. */
+   its own accent (--acc): 2B & 3A teal, 4A lavender, 6A mist (logo palette). Desktop (since 21 Dec 2026):
+   each group has 2 targets, so the 3 groups sit side by side with their cards stacked. */
 .vp { display: grid; gap: var(--space-5); }
 @media (min-width: 1000px) {
-  .vp { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "va va va" "mr po po"; }
+  .vp { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "va mr po"; }
+  .vp .vp__cards--2 { grid-template-columns: minmax(0, 1fr); }
   .vp__group--va { grid-area: va; }
   .vp__group--mr { grid-area: mr; }
   .vp__group--po { grid-area: po; }
@@ -712,6 +713,20 @@ button { font: inherit; color: inherit; }
   .vp__cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .vp-card { padding: var(--space-5); background: rgba(255, 255, 255, 0.05); }
+/* Desktop: line up all 6 cards. Each group spans 3 shared rows (header, card 1, card 2) through subgrid,
+   so headers end at the same line and both card rows are the same height in every group. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1000px) {
+    .vp { grid-template-areas: none; grid-template-rows: auto 1fr 1fr; row-gap: var(--space-4); }
+    .vp__group { display: grid; grid-template-rows: subgrid; }
+    .vp__group--va, .vp__group--mr, .vp__group--po { grid-area: auto / auto / span 3 / auto; }
+    .vp__label { align-self: start; margin-bottom: 0; }
+    .vp__codes { order: 1; }
+    .vp__count { order: 2; }
+    .vp__label > span:not(.vp__codes):not(.vp__count) { order: 3; flex-basis: 100%; }
+    .vp__cards, .vp .vp__cards--2 { grid-row: span 2; grid-template-rows: subgrid; }
+  }
+}
 .vp-card .impact-card__value { font-size: clamp(2.25rem, 1.9rem + 1.4vw, 3rem); }
 .vp-card__kicker { margin-top: var(--space-3); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
 .vp-card__title {
@@ -955,6 +970,22 @@ a.pj-row__name:hover { color: var(--color-link); text-decoration: underline; }
 .org-team__people { font-size: var(--fs-sm); line-height: 1.4; color: var(--color-text-muted); }
 .org-team__people + .org-team__people { margin-top: var(--space-1); }
 .org-team__people--tbc { font-style: italic; }
+.org-team__org { display: block; font-size: var(--fs-xs); opacity: 0.8; }
+/* End user reps + resource persons: shared by all 6 projects, one full-width panel each under the teams */
+.org__shared { display: grid; gap: var(--space-4); width: 100%; margin-top: var(--space-6); }
+.org__shared-label { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-700); }
+.org__shared-label::before, .org__shared-label::after { content: ""; flex: 1; border-top: 2px dashed var(--teal-400); }
+.org-pool { overflow: hidden; border: 1.5px solid var(--teal-400); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.org-pool__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4); background: linear-gradient(160deg, var(--teal-600), var(--teal-700)); color: #fff; }
+.org-pool__title { font-family: var(--font-heading); font-size: var(--fs-md); font-weight: 800; color: inherit; }
+.org-pool__count { padding: 0.15em 0.7em; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font-size: var(--fs-xs); font-weight: 700; }
+.org-pool--resource { border-color: var(--teal-100); }
+.org-pool--resource .org-pool__head { background: var(--teal-050); color: var(--teal-800); }
+.org-pool--resource .org-pool__count { background: var(--teal-100); }
+.org .org-pool__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space-2) var(--space-4); padding: var(--space-4); }
+.org-pool__list li { display: flex; flex-direction: column; justify-content: center; padding: var(--space-1) var(--space-3); border-left: 3px solid var(--teal-100); }
+.org-pool__name { font-size: var(--fs-sm); font-weight: 600; color: var(--color-text); }
+.org-pool__org { font-size: var(--fs-xs); color: var(--color-text-muted); }
 .org-team__group + .org-team__group { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--teal-100); }
 /* Result Manager + Lead Integrator: a pair under the Workstream Lead; the main line runs between them */
 .org__lead > .org__support { display: grid; grid-template-columns: repeat(2, minmax(0, 16rem)); justify-content: center; column-gap: var(--space-7); }
@@ -2661,7 +2692,72 @@ main { position: relative; overflow-x: clip; } /* the carousel's outer (invisibl
 .case__points { display: grid; gap: var(--space-2); padding-left: 1.25em; list-style: disc; font-size: var(--fs-sm); color: var(--color-text-muted); }
 ol.case__points { list-style: decimal; }
 .case__points b { color: var(--color-text); }
-/* 10. PRINT -------------------------------------------------------------- */
+
+/* 4A KPI 2: lead time from anomaly detection to execution (M&R deck, 21 Dec 2026).
+   .lt = AS-IS vs TO-BE lead-time bars; .mrflow = one workflow (AS-IS steps + challenges, TO-BE steps);
+   .mrstep = one TO-BE step with its lead time, human gate, key activities and agents. */
+.lt { display: grid; gap: var(--space-5); margin-top: var(--space-5); padding: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.lt__row { display: grid; gap: var(--space-3); }
+@media (min-width: 860px) { .lt__row { grid-template-columns: 15rem minmax(0, 1fr); align-items: center; } }
+.lt__name { font-family: var(--font-heading); font-size: var(--fs-md); font-weight: 800; line-height: 1.25; color: var(--teal-900); }
+.lt__bars { display: grid; gap: var(--space-2); }
+.lt__bar { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); }
+.lt__tag { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; color: var(--color-text-muted); }
+.lt__track { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.lt__fill { flex: none; width: calc(var(--w) * 0.78%); min-width: 0.75rem; height: 1.5rem; border-radius: 999px; background: var(--teal-100); }
+.lt__bar--tobe .lt__fill { background: linear-gradient(90deg, var(--teal-700), var(--teal-500)); }
+@media (max-width: 519px) { .lt__bar { grid-template-columns: 5rem minmax(0, 1fr); } .lt__fill { width: calc(var(--w) * 0.5%); } .lt__track b { font-size: var(--fs-sm); } }
+.lt__track b { font-family: var(--font-heading); font-size: var(--fs-md); font-weight: 800; white-space: nowrap; color: var(--teal-900); }
+.lt__bar--tobe .lt__track b { color: var(--teal-700); }
+.lt__note { font-size: var(--fs-xs); color: var(--color-text-muted); }
+
+.mrflow-list { display: grid; gap: var(--space-6); margin-top: var(--space-6); }
+.mrflow { display: grid; gap: var(--space-4); align-content: start; }
+.mrflow-list > .mrflow { padding: clamp(1.25rem, 1rem + 1.2vw, 2rem); }
+.mrflow__kicker { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-600); }
+.mrflow__title { margin-top: var(--space-1); font-family: var(--font-heading); font-size: var(--fs-xl); font-weight: 800; line-height: 1.2; color: var(--teal-900); }
+.mrflow__note { max-width: 80ch; font-size: var(--fs-xs); color: var(--color-text-muted); }
+/* .mrf = one flow (Before AI or With FOR3NSIQ), like the deck: step boxes with arrows, lead time underneath
+   (one band per group of steps), total on the right. Stacked with down arrows on small screens. */
+.mrf { display: grid; gap: var(--space-3); }
+.mrf + .mrf { padding-top: var(--space-4); border-top: 1px dashed var(--color-border); }
+.mrf__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.mrf__label { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-900); }
+.mrf__total { margin-left: auto; padding: 0.3em 0.9em; border-radius: 999px; background: var(--teal-900); color: #fff; font-family: var(--font-heading); font-size: var(--fs-sm); font-weight: 800; }
+.mrf--ai .mrf__total { background: var(--teal-600); }
+.mrf__text { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.mrf__flow, .mrf__steps { display: flex; flex-direction: column; gap: 1.15rem; }
+.mrf__seg { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.mrf__steps { flex: 1; }
+.mrf__step {
+  position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0.3em; flex: 1;
+  padding: var(--space-2) var(--space-3); border: 1px solid #efc983; border-radius: var(--radius-sm); background: #fff6e3;
+  font-size: var(--fs-xs); font-weight: 600; line-height: 1.35; color: var(--color-text);
+}
+.mrf--ai .mrf__step { border-color: var(--teal-100); background: var(--teal-050); color: var(--teal-900); }
+.mrf--ai .mrf__step--human { border: 2px solid #e58a00; background: #fde3b8; color: #4a2c00; font-weight: 800; }
+.mrf--ai .mrf__step--gate { border-color: #e58a00; background: #fff3dc; color: #4a2c00; }
+/* Box labels in the With FOR3NSIQ flow, like the deck: robot = AI step, people = human gate / decision. */
+.mrf__tag { display: inline-flex; align-items: center; gap: 0.3em; align-self: flex-start; padding: 0.1em 0.55em; border-radius: 999px; font-size: 0.68rem; font-weight: 800; line-height: 1.5; }
+.mrf__emoji { font-size: 1.2em; line-height: 1; }
+.mrf__tag { white-space: nowrap; max-width: 100%; }
+@media (min-width: 1000px) { .mrf--ai .mrf__step { padding-left: 0.55rem; padding-right: 0.55rem; } .mrf__tag { gap: 0.2em; padding: 0.1em 0.4em; font-size: 0.64rem; } }
+.mrf__tag--ai { background: rgba(0, 133, 124, 0.12); color: var(--teal-800); }
+.mrf__tag--human { background: rgba(229, 138, 0, 0.22); color: #4a2c00; }
+.mrf__time { padding: 0.3em 0.6em; border-radius: var(--radius-sm); background: #eef2f2; text-align: center; font-size: var(--fs-xs); font-weight: 700; color: var(--teal-900); }
+.mrf__time--none { visibility: hidden; }
+@media (max-width: 999px) { .mrf__time--none { display: none; } }
+.mrf__seg + .mrf__seg .mrf__step:first-child::before, .mrf__step + .mrf__step::before {
+  content: "\2193"; content: "\2193" / ""; position: absolute; top: -1.15rem; left: 1rem; font-weight: 800; line-height: 1; color: var(--teal-700);
+}
+@media (min-width: 1000px) {
+  .mrf__flow, .mrf__steps { flex-direction: row; gap: 1.25rem; }
+  .mrf__seg { flex: var(--n, 1) 1 0; }
+  .mrf__step { flex: 1 1 0; min-width: 0; }
+  .mrf__seg + .mrf__seg .mrf__step:first-child::before, .mrf__step + .mrf__step::before {
+    content: "\2192"; content: "\2192" / ""; top: 50%; left: -1.1rem; transform: translateY(-50%);
+  }
+}/* 10. PRINT -------------------------------------------------------------- */
 @media print {
   .site-header, .subnav, .pager, .cta-band, .jump, .nav-toggle { display: none !important; }
   .motion [data-reveal] { opacity: 1 !important; transform: none !important; }
