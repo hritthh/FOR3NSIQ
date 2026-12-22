@@ -675,15 +675,17 @@ button { font: inherit; color: inherit; }
 .impact-card__tag .icon { transition: transform var(--dur-fast) var(--ease-out); }
 .impact-card:hover .impact-card__tag .icon { transform: translateX(3px); }
 /* Value proposition (targets band): one framed panel per project group, each with its project code(s) and
-   its own accent (--acc): 2B & 3A teal, 4A lavender, 6A mist (logo palette). Desktop (since 21 Dec 2026):
-   each group has 2 targets, so the 3 groups sit side by side with their cards stacked. */
+   its own accent (--acc): 2B & 3A teal, 4A lavender, 6A mist (logo palette), CDF sky. Desktop: each group has 2 cards,
+   stacked; 2 groups per row from 1000px, all 4 side by side from 1280px (CDF added 22 Dec 2026). */
 .vp { display: grid; gap: var(--space-5); }
 @media (min-width: 1000px) {
-  .vp { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "va mr po"; }
+  .vp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vp .vp__cards--2 { grid-template-columns: minmax(0, 1fr); }
-  .vp__group--va { grid-area: va; }
-  .vp__group--mr { grid-area: mr; }
-  .vp__group--po { grid-area: po; }
+}
+@media (min-width: 1280px) {
+  .vp { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vp-card { padding: var(--space-4); }
+  .vp .vp-card .impact-card__value { font-size: clamp(2rem, 0.9rem + 1.5vw, 2.5rem); }
 }
 .vp__group {
   --acc: var(--teal-400);
@@ -693,6 +695,7 @@ button { font: inherit; color: inherit; }
 }
 .vp__group--mr { --acc: #c3aedc; }
 .vp__group--po { --acc: #9fdedb; }
+.vp__group--cdf { --acc: #a9d2ff; }
 .vp__label {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
   margin: 0 0 var(--space-4); padding: var(--space-1) var(--space-1) 0;
@@ -717,9 +720,8 @@ button { font: inherit; color: inherit; }
    so headers end at the same line and both card rows are the same height in every group. */
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 1000px) {
-    .vp { grid-template-areas: none; grid-template-rows: auto 1fr 1fr; row-gap: var(--space-4); }
-    .vp__group { display: grid; grid-template-rows: subgrid; }
-    .vp__group--va, .vp__group--mr, .vp__group--po { grid-area: auto / auto / span 3 / auto; }
+    .vp { grid-auto-rows: auto; row-gap: var(--space-5); }
+    .vp__group { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-4); }
     .vp__label { align-self: start; margin-bottom: 0; }
     .vp__codes { order: 1; }
     .vp__count { order: 2; }
@@ -2800,8 +2802,6 @@ ol.case__points { list-style: decimal; }
 .lopc__group { display: grid; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); background: var(--teal-050); }
 .lopc__icons { display: flex; gap: var(--space-2); }
 .lopc__icons .icon { width: 2.25rem; height: 2.25rem; padding: 0.45rem; border-radius: 0.65rem; background: var(--teal-700); color: #fff; box-sizing: border-box; }
-.lopc__group--future { border: 1.5px dashed var(--teal-400); background: transparent; }
-.lopc__gtitle { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-700); }
 @media (max-width: 599px) {
   .lopc__opp { grid-template-columns: minmax(0, 1fr); }
   .lopc__bar { flex-direction: row-reverse; min-height: 5rem; }
