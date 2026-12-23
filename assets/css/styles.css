@@ -2739,6 +2739,13 @@ ol.case__points { list-style: decimal; }
 .mrf--ai .mrf__step { border-color: var(--teal-100); background: var(--teal-050); color: var(--teal-900); }
 .mrf--ai .mrf__step--human { border: 2px solid #e58a00; background: #fde3b8; color: #4a2c00; font-weight: 800; }
 .mrf--ai .mrf__step--gate { border-color: #e58a00; background: #fff3dc; color: #4a2c00; }
+/* Rows with 10+ boxes: tighter gaps on desktop so the boxes keep their text inside. */
+@media (min-width: 1000px) {
+  .mrf--dense .mrf__flow, .mrf--dense .mrf__steps { gap: 0.9rem; }
+  .mrf--dense .mrf__seg + .mrf__seg .mrf__step:first-child::before, .mrf--dense .mrf__step + .mrf__step::before { left: -0.85rem; }
+  .mrf--dense .mrf__step { padding-left: 0.5rem; padding-right: 0.5rem; }
+}
+.mrf--ai .mrf__step--manual { border-color: var(--color-border); background: #fff; color: var(--color-text); }
 /* Box labels in the With FOR3NSIQ flow, like the deck: robot = AI step, people = human gate / decision. */
 .mrf__tag { display: inline-flex; align-items: center; gap: 0.3em; align-self: flex-start; padding: 0.1em 0.55em; border-radius: 999px; font-size: 0.68rem; font-weight: 800; line-height: 1.5; }
 .mrf__emoji { font-size: 1.2em; line-height: 1; }
@@ -2789,9 +2796,17 @@ ol.case__points { list-style: decimal; }
 .lopc__title { margin-top: var(--space-1); font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: 800; line-height: 1.25; color: var(--teal-900); }
 .lopc__opp { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-4); }
 .lopc__bar { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--teal-100); border-radius: var(--radius-md); }
-.lopc__bar-rest { flex: 53 1 0; background: #e9eeee; }
-.lopc__bar-fill { flex: 47 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2em; padding: var(--space-2); background: linear-gradient(160deg, var(--teal-700), var(--teal-900)); color: #fff; text-align: center; font-size: var(--fs-xs); font-weight: 700; line-height: 1.3; }
-.lopc__bar-fill b { font-family: var(--font-heading); font-size: var(--fs-xl); font-weight: 800; line-height: 1.1; }
+/* 3-part bar (55% non corrosion / 12% corrosion not in MVP1 scope / 33% corrosion related), legend underneath;
+   the 33% part shares the teal of the 25% / 7% / 1% boxes it breaks down into. */
+.lopc__seg { flex: var(--p) 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 0.15rem; font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: 800; line-height: 1; }
+.lopc__seg--rest, .lopc__key--rest { background: #e3e9e9; color: var(--teal-900); }
+.lopc__seg--out, .lopc__key--out { background: #1d2a29; color: #fff; }
+.lopc__seg--out { font-size: var(--fs-sm); }
+.lopc__seg--in, .lopc__key--in { background: linear-gradient(160deg, var(--teal-500), var(--teal-700)); color: #fff; }
+.lopc__legend { display: grid; gap: var(--space-2); font-size: var(--fs-sm); line-height: 1.4; color: var(--color-text); }
+.lopc__legend li { display: flex; align-items: flex-start; gap: var(--space-2); }
+.lopc__legend b { font-family: var(--font-heading); font-weight: 800; color: var(--teal-900); }
+.lopc__key { flex: none; width: 0.9rem; height: 0.9rem; margin-top: 0.2em; border-radius: 3px; }
 .lopc__finds { display: grid; gap: var(--space-3); }
 .lopc__find { padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-left: 4px solid var(--teal-500); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--color-surface); }
 .lopc__pct { font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight: 800; line-height: 1; color: var(--teal-700); }
@@ -2804,7 +2819,7 @@ ol.case__points { list-style: decimal; }
 .lopc__icons .icon { width: 2.25rem; height: 2.25rem; padding: 0.45rem; border-radius: 0.65rem; background: var(--teal-700); color: #fff; box-sizing: border-box; }
 @media (max-width: 599px) {
   .lopc__opp { grid-template-columns: minmax(0, 1fr); }
-  .lopc__bar { flex-direction: row-reverse; min-height: 5rem; }
+  .lopc__bar { flex-direction: row; min-height: 3rem; }
 }/* 10. PRINT -------------------------------------------------------------- */
 @media print {
   .site-header, .subnav, .pager, .cta-band, .jump, .nav-toggle { display: none !important; }
