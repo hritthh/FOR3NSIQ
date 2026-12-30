@@ -671,99 +671,134 @@
       <div class="section-head" data-reveal>
         <p class="eyebrow">Organisation structure</p>
         <h2 class="section-title" id="org-title">The team behind FOR3NSIQ</h2>
-        <p class="section-lead">A project lead and a workstream lead, supported by a result manager and a lead integrator, with 6 project teams under them. End user reps and resource persons support all 6 projects.</p>
+        <p class="section-lead">Only the 6 project leads sit on the reporting line, through the workstream lead to the project lead. Technical SMEs, asset SMEs, the Performance Improvement (QPI) team, SKA end user support and resource persons support the projects; they do not report to the project lead.</p>
       </div>
-      <!-- Source: "Project Structure and Leads" slide (deck, 19 Nov 2026). Team sizes (PAX) are left out on purpose. -->
+      <!-- Redesigned 31 Dec 2026 at the user's request: only the project leads report up (solid lines) to the Workstream Lead
+           and Project Lead. Technical SMEs, asset SMEs and the shared teams only SUPPORT the projects, so they sit in dashed
+           cards with a dashed "Supports" link, off the reporting line. The Result Manager + Lead Integrator (IVA) pair moved
+           off the trunk into the shared support panels. Earlier layout (24 Dec 2026, from org.pptx): see _backup.
+           TO UPDATE: each project is one <li class="org-team">: the solid card is the lead, the dashed card the supporters. -->
       <div class="org" data-reveal>
+        <ul class="org__legend" aria-label="Key">
+          <li><i class="org__swatch org__swatch--line" aria-hidden="true"></i>Reports to</li>
+          <li><i class="org__swatch org__swatch--dash" aria-hidden="true"></i>Supports the project (not a reporting line)</li>
+          <li><i class="org__swatch org__swatch--lead" aria-hidden="true"></i>Leadership and project leads</li>
+          <li><i class="org__swatch org__swatch--iva" aria-hidden="true"></i>Technical SMEs (IVA)</li>
+          <li><i class="org__swatch org__swatch--asset" aria-hidden="true"></i>Asset SMEs by region (SKA, SBA, PMA)</li>
+        </ul>
         <ul class="org__tree">
           <li class="org__lead">
-            <div class="org__box"><p class="org__role">Project Lead</p><p class="org__name">Ina Czarina Bt Arief Tham</p></div>
+            <div class="org__top">
+              <div class="org__box"><p class="org__role">Result Manager</p><p class="org__name">Bobby Ranggau Ipin</p></div>
+              <div class="org__box"><p class="org__role">Project Lead</p><p class="org__name">Ina Czarina Bt Arief Tham</p></div>
+            </div>
             <ul>
               <li class="org__lead">
                 <div class="org__box"><p class="org__role">Workstream Lead</p><p class="org__name">Ir. Ts. Aaron Subash George</p></div>
-                <ul class="org__support" aria-label="Programme support">
-                  <li><div class="org__box org__box--support"><p class="org__role">Result Manager</p><p class="org__name">W Adrie B W Ahmad</p></div></li>
-                  <li><div class="org__box org__box--support"><p class="org__role">Lead Integrator</p><p class="org__name">Ir. Dr Harris A R Sabri</p></div></li>
-                </ul>
                 <ul class="org__teams" aria-label="Project teams">
                   <li class="org-team">
-                    <div class="org-team__head"><p class="org-team__code">Project 2A</p><h3 class="org-team__name">AI-Driven SAP Master Data Revitalisation</h3></div>
-                    <div class="org-team__body">
-                      <div class="org-team__group"><p class="org-team__label">Lead</p><p class="org-team__people">Nurul Aini Bt M Faudzi</p></div>
-                      <div class="org-team__group"><p class="org-team__label">Technical SMEs</p><p class="org-team__people">Siti Sakinah Bt Sari&rsquo;at</p><p class="org-team__people">Najla</p></div>
+                    <div class="org-team__card">
+                      <div class="org-team__head"><p class="org-team__code">Project 2A</p><h3 class="org-team__name">AI-Driven SAP Master Data Revitalisation</h3></div>
+                      <div class="org-team__group org-team__group--lead"><p class="org-team__label">Lead</p><p class="org-team__people">Nurul Aini Bt M Faudzi</p></div>
+                    </div>
+                    <p class="org-team__link"><span>Supports</span></p>
+                    <div class="org-team__help" aria-label="Supporting Project 2A, not reporting to the project lead">
+                      <div class="org-team__group org-team__group--tech"><p class="org-team__label">Technical SMEs</p><p class="org-team__people">Siti Sakinah Bt Sari&rsquo;at</p><p class="org-team__people">Najla Fatie Bt M Sukry</p><p class="org-team__people">Munirah M Ali</p></div>
+                      <div class="org-team__group org-team__group--asset"><p class="org-team__label">Asset SMEs</p><p class="org-team__region">SKA</p><p class="org-team__people">Anastasia Chan</p></div>
                     </div>
                   </li>
                   <li class="org-team">
-                    <div class="org-team__head"><p class="org-team__code">Projects 2B &amp; 3A</p><h3 class="org-team__name">Vision Analytics / AI-Driven Asset Integrity</h3></div>
-                    <div class="org-team__body">
-                      <div class="org-team__group"><p class="org-team__label">Lead</p><p class="org-team__people">Heng Seng Leng</p></div>
-                      <div class="org-team__group"><p class="org-team__label">Technical SMEs</p><p class="org-team__people">Murtadza Md Dom</p><p class="org-team__people">Azlina Bt Aminulla</p><p class="org-team__people">Rohaiza Bt Morshaid</p><p class="org-team__people">M Hairul Haizam B Abu Bakar</p><p class="org-team__people">Azniza Bt Azmy</p><p class="org-team__people">Ir. Azam Shauqi B A Halim</p><p class="org-team__people">W Hariz Fadli B W Shafie</p><p class="org-team__people">Hanafi B Basri</p><p class="org-team__people">M Shahrustami B M Nadzeri</p><p class="org-team__people">Raymond Lam Choong Meng</p><p class="org-team__people">Zahrin B Zain</p></div>
+                    <div class="org-team__card">
+                      <div class="org-team__head"><p class="org-team__code">Projects 2B &amp; 3A</p><h3 class="org-team__name">Vision Analytics / AI-Driven Asset Integrity</h3></div>
+                      <div class="org-team__group org-team__group--lead"><p class="org-team__label">Lead</p><p class="org-team__people">Heng Seng Leng</p></div>
+                    </div>
+                    <p class="org-team__link"><span>Supports</span></p>
+                    <div class="org-team__help" aria-label="Supporting Projects 2B and 3A, not reporting to the project lead">
+                      <div class="org-team__group org-team__group--tech"><p class="org-team__label">Technical SMEs</p><p class="org-team__people">Murtadza Md Dom</p><p class="org-team__people">Azlina Bt Aminulla</p><p class="org-team__people">Rohaiza Bt Morshaid</p><p class="org-team__people">M Hairul Haizam B Abu Bakar</p><p class="org-team__people">Azniza Bt Azmy</p><p class="org-team__people">Ir. Azam Shauqi B A Halim</p><p class="org-team__people">W Hariz Fadli B W Shafie</p><p class="org-team__people">Hanafi B Basri</p><p class="org-team__people">M Shahrustami B M Nadzeri</p><p class="org-team__people">Raymond Lam Choong Meng</p><p class="org-team__people">Zahrin B Zain</p></div>
+                      <div class="org-team__group org-team__group--asset"><p class="org-team__label">Asset SMEs</p><p class="org-team__region">SKA</p><p class="org-team__people">Agnes Surai Lasat</p><p class="org-team__people">Freddie Lee Chee Dar</p><p class="org-team__people">Ahmad Hafeez Shahrezal Ishak</p><p class="org-team__people">Ts. Siraajulmunir Tomas</p><p class="org-team__region">SBA</p><p class="org-team__people">Ariff B M A Wahid</p><p class="org-team__people">Saziman Othman</p><p class="org-team__region">PMA</p><p class="org-team__people">Fakhrul Zaman B Lukman</p></div>
                     </div>
                   </li>
                   <li class="org-team">
-                    <div class="org-team__head"><p class="org-team__code">Project 4A</p><h3 class="org-team__name">AI-Driven Maintenance &amp; Reliability</h3></div>
-                    <div class="org-team__body">
-                      <div class="org-team__group"><p class="org-team__label">Lead</p><p class="org-team__people">Belal Magdy Fathalla</p></div>
-                      <div class="org-team__group"><p class="org-team__label">Technical SMEs</p><p class="org-team__people">Ts Kok Ping Hun</p><p class="org-team__people">M Farid B M Ismail</p><p class="org-team__people">Fendi B Tassim</p><p class="org-team__people">M Faizal B Mohamed</p><p class="org-team__people">Ir. Ts. Azreel Zairee B Omar</p></div>
+                    <div class="org-team__card">
+                      <div class="org-team__head"><p class="org-team__code">Project 4A</p><h3 class="org-team__name">AI-Driven Maintenance &amp; Reliability</h3></div>
+                      <div class="org-team__group org-team__group--lead"><p class="org-team__label">Lead</p><p class="org-team__people">Belal Magdy Fathalla</p></div>
+                    </div>
+                    <p class="org-team__link"><span>Supports</span></p>
+                    <div class="org-team__help" aria-label="Supporting Project 4A, not reporting to the project lead">
+                      <div class="org-team__group org-team__group--tech"><p class="org-team__label">Technical SMEs</p><p class="org-team__people">Ts Kok Ping Hun</p><p class="org-team__people">M Farid B M Ismail</p><p class="org-team__people">Fendi B Tassim</p><p class="org-team__people">M Faizal B Mohamed</p><p class="org-team__people">Ir. Ts. Azreel Zairee B Omar</p><p class="org-team__people">Ir. M Zul Yusri B M Akhir</p><p class="org-team__people">Megat M Firdaus B Megat Khas</p><p class="org-team__people">M Nazim B Che Seman</p><p class="org-team__people">Ibrahim Ali Ahmad</p></div>
+                      <div class="org-team__group org-team__group--asset"><p class="org-team__label">Asset SMEs</p><p class="org-team__region">SKA</p><p class="org-team__people">Fendi B Tassim</p><p class="org-team__people">M Alif Hakim Jamaluddin</p><p class="org-team__people">Hosea Rohner Tinggang Henry</p></div>
                     </div>
                   </li>
                   <li class="org-team">
-                    <div class="org-team__head"><p class="org-team__code">Project 6A</p><h3 class="org-team__name">AI-Driven Production Optimisation &amp; Planning</h3></div>
-                    <div class="org-team__body">
-                      <div class="org-team__group"><p class="org-team__label">Lead</p><p class="org-team__people">Ts. Dahnaraj Lachemykanden</p></div>
-                      <div class="org-team__group"><p class="org-team__label">Technical SMEs</p><p class="org-team__people">Nurul Syuhada Bt Mahmud<span class="org-team__org">IVA/Upstream</span></p><p class="org-team__people">Zafirah M Ritzaudeen<span class="org-team__org">GT&amp;C/PE&amp;T</span></p><p class="org-team__people">C Sathya Murthi<span class="org-team__org">IVA/Upstream</span></p><p class="org-team__people">Ari Firmansyah<span class="org-team__org">IVA/Upstream</span></p><p class="org-team__people">Siti Balqis Bt Mansor<span class="org-team__org">PMO/Upstream</span></p></div>
+                    <div class="org-team__card">
+                      <div class="org-team__head"><p class="org-team__code">Project 6A</p><h3 class="org-team__name">AI-Driven Production Optimisation &amp; Planning</h3></div>
+                      <div class="org-team__group org-team__group--lead"><p class="org-team__label">Lead</p><p class="org-team__people">Ts. Dahnaraj Lachemykanden</p></div>
+                    </div>
+                    <p class="org-team__link"><span>Supports</span></p>
+                    <div class="org-team__help" aria-label="Supporting Project 6A, not reporting to the project lead">
+                      <div class="org-team__group org-team__group--tech"><p class="org-team__label">Technical SMEs</p><p class="org-team__people">Nurul Syuhada Bt Mahmud<span class="org-team__org">IVA/Upstream</span></p><p class="org-team__people">Zafirah M Ritzaudeen<span class="org-team__org">GT&amp;C/PE&amp;T</span></p><p class="org-team__people">C Sathya Murthi<span class="org-team__org">IVA/Upstream</span></p><p class="org-team__people">Ari Firmansyah<span class="org-team__org">IVA/Upstream</span></p><p class="org-team__people">Siti Balqis Bt Mansor<span class="org-team__org">PMO/Upstream</span></p></div>
+                      <div class="org-team__group org-team__group--asset"><p class="org-team__label">Asset SMEs</p><p class="org-team__region">SKA</p><p class="org-team__people">Hosea Rohner Tinggang Henry</p><p class="org-team__people">M Alif Hakim Jamaluddin</p></div>
                     </div>
                   </li>
                   <li class="org-team">
-                    <div class="org-team__head"><p class="org-team__code">Project 7 &amp; TA</p><h3 class="org-team__name">Work Process Efficiency Improvement / Turnaround</h3></div>
-                    <div class="org-team__body">
-                      <div class="org-team__group"><p class="org-team__label">Lead</p><p class="org-team__people">M Azrul Adha B M Sohaimi</p></div>
+                    <div class="org-team__card">
+                      <div class="org-team__head"><p class="org-team__code">Project 7 &amp; TA</p><h3 class="org-team__name">Work Process Efficiency Improvement / Turnaround</h3></div>
+                      <div class="org-team__group org-team__group--lead"><p class="org-team__label">Lead</p><p class="org-team__people">M Azrul Adha B M Sohaimi</p></div>
                     </div>
                   </li>
                   <li class="org-team">
-                    <div class="org-team__head"><p class="org-team__code">Project CDF</p><h3 class="org-team__name">Contextual Data Fusion</h3></div>
-                    <div class="org-team__body">
-                      <div class="org-team__group"><p class="org-team__label">Lead</p><p class="org-team__people">Ir. Gan Denson</p></div>
+                    <div class="org-team__card">
+                      <div class="org-team__head"><p class="org-team__code">Project CDF</p><h3 class="org-team__name">Contextual Data Fusion</h3></div>
+                      <div class="org-team__group org-team__group--lead"><p class="org-team__label">Lead</p><p class="org-team__people">Ir. Gan Denson</p></div>
                     </div>
                   </li>
                 </ul>
-                <!-- End user reps and resource persons are the same for every project (user, 21 Dec 2026), so they sit
-                     once under the 6 teams instead of on each team card. -->
-                <div class="org__shared">
-                  <p class="org__shared-label"><span>Across all 6 projects</span></p>
-                <div class="org-pool">
-                  <div class="org-pool__head"><h3 class="org-pool__title">End user reps</h3><span class="org-pool__count">12 people &middot; all projects</span></div>
-                  <ul class="org-pool__list">
-                    <li><span class="org-pool__name">Hosea Rohner Tinggang Henry</span><span class="org-pool__org">SKA/Upstream</span></li>
-                    <li><span class="org-pool__name">Nor Komariah Hasfa</span><span class="org-pool__org">SKA/Upstream</span></li>
-                    <li><span class="org-pool__name">Allifah Jamal - Tedong</span><span class="org-pool__org">SKA/Upstream</span></li>
-                    <li><span class="org-pool__name">M Alif Hakim Jamaluddin</span><span class="org-pool__org">SKA/Upstream</span></li>
-                    <li><span class="org-pool__name">M Farid Afifi M Suhaimi</span></li>
-                    <li><span class="org-pool__name">Agnes Surai Lasat</span></li>
-                    <li><span class="org-pool__name">Freddie Lee Chee Dar</span></li>
-                    <li><span class="org-pool__name">Ahmad Hafeez Shahrezal Ishak</span></li>
-                    <li><span class="org-pool__name">Cynthia Jane Anak Seliman</span></li>
-                    <li><span class="org-pool__name">Ts. Siraajulmunir Tomas</span></li>
-                    <li><span class="org-pool__name">Hamiruzudin Said</span></li>
-                    <li><span class="org-pool__name">Ron Bakat</span></li>
-                  </ul>
-                </div>
-                <div class="org-pool org-pool--resource">
-                  <div class="org-pool__head"><h3 class="org-pool__title">Resource persons</h3><span class="org-pool__count">6 people &middot; all projects</span></div>
-                  <ul class="org-pool__list">
-                    <li><span class="org-pool__name">Fatin Nadia Ahmad Zubir</span><span class="org-pool__org">SKA/Upstream</span></li>
-                    <li><span class="org-pool__name">Colin Ng Wei Yen</span><span class="org-pool__org">SKA/Upstream</span></li>
-                    <li><span class="org-pool__name">Maxmilan Daud</span><span class="org-pool__org">SKA/Upstream</span></li>
-                    <li><span class="org-pool__name">Qayyum Azizi Kamarudin</span><span class="org-pool__org">SKA/Upstream</span></li>
-                    <li><span class="org-pool__name">Kong Chi Chai</span><span class="org-pool__org">SKA/Upstream</span></li>
-                    <li><span class="org-pool__name">Nur Fairuza Rasnan</span><span class="org-pool__org">SKA/Upstream</span></li>
-                  </ul>
-                </div>
-                </div>
               </li>
             </ul>
           </li>
         </ul>
+        <div class="org__shared">
+          <p class="org__shared-label"><span>Supporting all 6 projects &middot; not a reporting line</span></p>
+          <div class="org-pool org-pool--iva">
+            <div class="org-pool__head"><h3 class="org-pool__title">Technical SMEs (IVA)</h3><span class="org-pool__count">Technical SMEs (purple) work under them</span></div>
+            <ul class="org-pool__list">
+              <li><span class="org-pool__name">W Adrie B W Ahmad</span><span class="org-pool__org">Result Manager</span></li>
+              <li><span class="org-pool__name">Ir. Dr Harris A R Sabri</span><span class="org-pool__org">Lead Integrator</span></li>
+            </ul>
+          </div>
+          <div class="org-pool org-pool--qpi">
+            <div class="org-pool__head"><h3 class="org-pool__title">Performance Improvement (QPI)</h3><span class="org-pool__count">8 people &middot; all projects</span></div>
+            <div class="org-pool__regions">
+              <div class="org-pool__region"><p class="org-pool__region-name">SKA</p><ul class="org-pool__list"><li><span class="org-pool__name">Ts. Mackenzie Socret</span></li><li><span class="org-pool__name">Nor Komariah Hasfa</span></li><li><span class="org-pool__name">Allifah Jamal - Tedong</span></li></ul></div>
+              <div class="org-pool__region"><p class="org-pool__region-name">SBA</p><ul class="org-pool__list"><li><span class="org-pool__name">Cornelius - Nicholas Alfred</span></li></ul></div>
+              <div class="org-pool__region"><p class="org-pool__region-name">PMA &middot; End User Support</p><ul class="org-pool__list"><li><span class="org-pool__name">Norhusna Bt Omar</span></li><li><span class="org-pool__name">Mohd Hafiza Helmy Bin Mat Hassan</span></li><li><span class="org-pool__name">Wan Norakmal Binti Wan Mohamad</span></li><li><span class="org-pool__name">Natthika Siriwat</span></li></ul></div>
+            </div>
+          </div>
+          <div class="org-pool">
+            <div class="org-pool__head"><h3 class="org-pool__title">SKA End User Support</h3><span class="org-pool__count">4 people &middot; all projects</span></div>
+            <ul class="org-pool__list">
+              <li><span class="org-pool__name">M Farid Afifi M Suhaimi</span></li>
+              <li><span class="org-pool__name">Cynthia Jane Anak Seliman</span></li>
+              <li><span class="org-pool__name">Hamiruzudin Said</span></li>
+              <li><span class="org-pool__name">Ron Bakat</span></li>
+            </ul>
+          </div>
+          <div class="org-pool org-pool--resource">
+            <div class="org-pool__head"><h3 class="org-pool__title">Resource persons</h3><span class="org-pool__count">10 people &middot; all projects</span></div>
+            <ul class="org-pool__list">
+              <li><span class="org-pool__name">Fatin Nadia Ahmad Zubir</span><span class="org-pool__org">SKA/Upstream</span></li>
+              <li><span class="org-pool__name">Colin Ng Wei Yen</span><span class="org-pool__org">SKA/Upstream</span></li>
+              <li><span class="org-pool__name">Maxmilan Daud</span><span class="org-pool__org">SKA/Upstream</span></li>
+              <li><span class="org-pool__name">Qayyum Azizi Kamarudin</span><span class="org-pool__org">SKA/Upstream</span></li>
+              <li><span class="org-pool__name">Kong Chi Chai</span><span class="org-pool__org">SKA/Upstream</span></li>
+              <li><span class="org-pool__name">Nur Fairuza Rasnan</span><span class="org-pool__org">SKA/Upstream</span></li>
+              <li><span class="org-pool__name">Marsilla Mohtar @ Jessy</span></li>
+              <li><span class="org-pool__name">Din Hua Kui</span></li>
+              <li><span class="org-pool__name">Munawwar Abd Rani</span></li>
+              <li><span class="org-pool__name">Ferdinand Lawai Jan</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2334,7 +2369,7 @@
     </div>
   </section>
 
-  <!-- Values: KPI 1 (min 4% production uplift) shows only what is on "Project_6_4pct_Production_Uplift_Revised_21Dec 2.pptx" (21 Dec 2026),
+  <!-- Values: KPI 1 (min 4% production uplift) shows only what is on "Project_6_4pct_Production_Uplift_Revised_21Dec.pptx" (28 Dec 2026 update),
        plus the disclaimer in the user's wording. KPI 2 (50% faster planning cycle): main deck project overview. -->
   <section class="section section--tint" id="p6a-targets" aria-labelledby="p6a-targets-title">
     <div class="container">
@@ -2363,7 +2398,7 @@
     </div>
   </section>
 
-  <!-- How KPI 1 is achieved: only what is on "Project_6_4pct_Production_Uplift_Revised_21Dec 2.pptx" (21 Dec 2026): headline,
+  <!-- How KPI 1 is achieved: only what is on "Project_6_4pct_Production_Uplift_Revised_21Dec.pptx" (28 Dec 2026 update): headline,
        the 3 example cases, industry evidence and capture logic. The earlier Executive Pack content (deferment analysis,
        constraint cards, M01/M02, decision loop) was removed at the user's request on 21 Dec 2026; see _backup. -->
   <section class="section" id="p6a-uplift" aria-labelledby="p6a-uplift-title">
@@ -2373,12 +2408,12 @@
         <h2 class="section-title" id="p6a-uplift-title">To deliver min 4% production uplift for Project 6</h2>
         <p class="section-lead">Driving the adoption of AI-enabled solutions to enhance Production Phase Operations across its upstream assets. Unlocking surface constraints increases the Production System Capacity.</p>
       </div>
-      <!-- Revised pack (21 Dec 2026): the 3 example cases and their uplift. Bar segments are % uplift (full width = 4%). -->
+      <!-- Revised pack (28 Dec 2026 update): the 3 example cases and their uplift (2.0 + 0.6 + 1.1 = 3.7%; shown overall as ~4.0% as advised by the project, 28 Dec 2026). Bar segments are % uplift. -->
       <div class="wf wf--defer wf--cases card" data-reveal>
-        <p class="wf__legend"><span><i class="wf__key wf__key--1"></i>Automated System Optimisation</span><span><i class="wf__key wf__key--2"></i>Fuel Gas Leaning &amp; Optimisation</span><span><i class="wf__key wf__key--3"></i>Automated Gas Balance Optimisation</span></p>
+        <p class="wf__legend"><span><i class="wf__key wf__key--1"></i>Automated System Optimisation</span><span><i class="wf__key wf__key--2"></i>Fuel Gas Leaning &amp; Optimisation</span><span><i class="wf__key wf__key--3"></i>Automated Purge Gas Balance Optimisation</span></p>
         <div class="wf__row">
-          <div class="wf__track" style="--total:4" role="img" aria-label="Example cases: automated system optimisation 2.0%, fuel gas leaning and optimisation 0.6%, automated gas balance optimisation 1.4%; min 4% production uplift"><span class="wf__seg wf__seg--1" style="--w:2.0">2.0%</span><span class="wf__seg wf__seg--2" style="--w:0.6">0.6%</span><span class="wf__seg wf__seg--3" style="--w:1.4">1.4%</span></div>
-          <p class="wf__total"><strong>4%</strong> production uplift</p>
+          <div class="wf__track" style="--total:4" role="img" aria-label="Example cases: automated system optimisation 2.0%, fuel gas leaning and optimisation 0.6%, automated purge gas balance optimisation 1.1%; ~4.0% production uplift"><span class="wf__seg wf__seg--1" style="--w:2.0">2.0%</span><span class="wf__seg wf__seg--2" style="--w:0.6">0.6%</span><span class="wf__seg wf__seg--3" style="--w:1.1">1.1%</span></div>
+          <p class="wf__total"><strong>~4.0%</strong> production uplift</p>
         </div>
       </div>
       <ol class="case-list" data-reveal-stagger>
@@ -2416,18 +2451,19 @@
           </div>
         </li>
         <li class="case card" id="p6a-case-balance">
-          <div class="case__head"><p class="case__uplift"><i class="wf__key wf__key--3" aria-hidden="true"></i><strong>1.4%</strong> <span aria-hidden="true">&#8593;</span><span class="sr-only"> production uplift</span></p><p class="case__kicker">Example case</p><h3 class="case__title">Automated Gas Balance Optimisation</h3><p class="case__lead">Preliminary assessment identified an average reported variance of ~12.8% between PI-tag gas measurements which requires manual correction of gas balance values.</p></div>
-          <ol class="flow-pills flow-pills--sm" aria-label="Automated gas balance optimisation"><li>Accurate Gas Measurement Calc.</li><li>Detect Inefficiencies</li><li>Optimise Gas Allocation</li><li>Recover Production</li><li>Validate Uplift</li></ol>
+          <div class="case__head"><p class="case__uplift"><i class="wf__key wf__key--3" aria-hidden="true"></i><strong>1.1%</strong> <span aria-hidden="true">&#8593;</span><span class="sr-only"> production uplift</span></p><p class="case__kicker">Example case</p><h3 class="case__title">Automated Purge Gas Balance Optimisation</h3><p class="case__lead">Preliminary assessment identified an average reported variance of ~10.2% from required purge gas and actual usage at BOCCP-A.</p></div>
+          <ol class="flow-pills flow-pills--sm" aria-label="Automated purge gas balance optimisation"><li>Accurate Gas Measurement Calc.</li><li>Detect Inefficiencies</li><li>Optimise Gas Allocation</li><li>Recover Production</li><li>Validate Uplift</li></ol>
+          <p class="case__stat">0.55 MMscfd optimisation can be identified, ~196 MMscf over good 1 year period <strong>(Equivalent: 35.0 kboe)</strong></p>
+          <h4 class="case__sub">Example #1: Purge gas supply accuracy</h4>
+          <figure class="case__fig"><a class="zoom-figure" href="assets/img/p6a-case-purge-chart.jpg" data-lightbox data-caption="0.57 MMscfd allocation for Purge vs. 0.033 MMscfd required for BOCPP-A. Average Fuel Consumption: 5.40 MMscfd. Average Usage: GLC K-2410A/B: 1.86 MMscfd + 1.83 MMscfd; GTC GT-7510/20: 0.57 MMscfd + 0.57 MMscfd."><img src="assets/img/p6a-case-purge-chart.jpg" width="1600" height="431" alt="PI trend of Bokor BOCPP-A fuel gas flow from 16:00 to 14:00: 602FIA101B volume flow at standard conditions (average 5.3995 MMscfd), gas lift compressor K-2410A reading (average 1.9078 MMscfd) and K-2410B reading (average 1.8771 MMscfd). Callouts: 0.57 MMscfd allocation for purge vs. 0.033 MMscfd required for BOCPP-A; average fuel consumption 5.40 MMscfd; average usage GLC K-2410A/B 1.86 MMscfd + 1.83 MMscfd, GTC GT-7510/20 0.57 MMscfd + 0.57 MMscfd." loading="lazy" decoding="async"><span class="zoom-figure__hint"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg> Enlarge</span></a><figcaption>0.57 MMscfd allocation for Purge vs. 0.033 MMscfd required for BOCPP-A. Average Fuel Consumption: 5.40 MMscfd. Average Usage: GLC K-2410A/B: 1.86 MMscfd + 1.83 MMscfd; GTC GT-7510/20: 0.57 MMscfd + 0.57 MMscfd.</figcaption></figure>
           <div class="case__grid">
             <div>
-              <p class="case__stat">0.7 MMscfd optimisation can be identified, ~256 MMscf over good 1 year period <strong>(Equivalent: 45.5 kboe)</strong></p>
-              <p class="case__text case__text--strong">Improving gas balance accuracy using AI enables real time production optimisation including:</p>
               <ol class="case__points">
                 <li><b>Purge Gas and Fuel Consumption Monitoring.</b> Having real time soft sensor flow meter for purge gas supply can further reduce fuel gas utilisation (Current purge PCV Opening% found at Bokor reaching max 63%).</li>
                 <li><b>Optimised GHG Emission.</b> Real time FG consumption and Purge Utilisation can provide better visibilities and accuracies for GHG emission quantification.</li>
               </ol>
             </div>
-            <figure class="case__fig"><a class="zoom-figure" href="assets/img/p6a-case-fg-balance.jpg" data-lightbox data-caption="Fuel Gas Users Schematic and Fuel Gas Balance, Bokor. With FOR3NSIQ: CDF + AI-driven models; unknown flows to use soft sensors."><img src="assets/img/p6a-case-fg-balance.jpg" width="1600" height="788" alt="Bokor fuel gas users schematic and fuel gas balance, data extracted 5 October 2022. Process gas from V-2440 feeds the fuel gas system (fuel gas header PI 4.98). The HP fuel gas header supplies GLC K-2410A (PI 1.83) and K-2410B (PI 1.82), GTC GT-7510 and GT-7520 (PI 0.57 each), GT-7530 (UCP, standby) and the GLC primary seal (not available). The LP fuel gas header supplies GIC K-2510 (not available, out of service), flare ignition (not available), blanket gas to the glycol regeneration reboiler (PI, standby), blanket gas to the PWT package (not available) and purge gas to the flare header (PI 0.04). Callouts mark the unknown flows that are to use soft sensors." loading="lazy" decoding="async"><span class="zoom-figure__hint"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg> Enlarge</span></a><figcaption><b>Fuel Gas Users Schematic and Fuel Gas Balance, Bokor.</b> With FOR3NSIQ: CDF + AI-driven models. Unknown flow to use soft sensors.</figcaption></figure>
+            <figure class="case__fig"><a class="zoom-figure" href="assets/img/p6a-case-purge-balance.jpg" data-lightbox data-caption="Fuel Gas Users Schematic and Fuel Gas Balance, Bokor. With FOR3NSIQ: CDF + Soft Sensors = Real Time Gas Balancing / Value Leak."><img src="assets/img/p6a-case-purge-balance.jpg" width="1600" height="511" alt="Bokor fuel gas users schematic and fuel gas balance, data extracted 5 October 2022. Process gas from V-2440 feeds the fuel gas system (fuel gas header PI 4.98). The HP fuel gas header supplies GLC K-2410A (PI 1.83) and K-2410B (PI 1.82), GTC GT-7510 and GT-7520 (PI 0.57 each), GT-7530 (UCP, standby) and the GLC primary seal (not available). The LP fuel gas header supplies GIC K-2510 (not available, out of service), flare ignition (not available), blanket gas to the glycol regeneration reboiler (PI, standby), blanket gas to the PWT package (not available) and purge gas to the flare header (PI 0.04). Callouts: unknown flow at the GLC primary seal and the blanket gas to the PWT package; no flow indication at GIC K-2510 and flare ignition; OP: need only 0.032 MMscfd purge gas." loading="lazy" decoding="async"><span class="zoom-figure__hint"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg> Enlarge</span></a><figcaption><b>Fuel Gas Users Schematic and Fuel Gas Balance, Bokor.</b> With FOR3NSIQ: CDF + Soft Sensors = Real Time Gas Balancing / Value Leak.</figcaption></figure>
           </div>
         </li>
       </ol>

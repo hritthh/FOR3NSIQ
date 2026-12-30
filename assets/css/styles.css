@@ -949,67 +949,92 @@ a.pj-row__name:hover { color: var(--color-link); text-decoration: underline; }
 .hlp-facts dd { font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: 800; white-space: nowrap; color: #fff; }
 .hlp-facts small { margin-left: 0.4em; font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 600; color: var(--teal-400); }
 
-/* About us: organisation chart. Lead boxes, then the six project teams, joined by connector lines
-   (the horizontal bar only on wide screens, where all six teams sit in one row). */
-.org { --line: var(--teal-500); --drop: 1.5rem; }
+/* About us: organisation chart (redesigned 31 Dec 2026). Solid lines = reporting line: Result Manager + Project Lead at
+   the same level, Workstream Lead, then the 6 project leads. Everyone else only SUPPORTS the projects, so they sit off the
+   reporting line in dashed cards: per project a dashed "Supports" link to a dashed card of technical SMEs (purple, IVA)
+   and asset SMEs by region (teal); under the tree, dashed panels for the people supporting all 6 projects. */
+.org { --line: var(--teal-500); --dash: var(--teal-400); --drop: 1.5rem; --iva: #6e4693; --iva-050: #f6f1fb; --iva-100: #e3d7f0; }
 .org ul { margin: 0; padding: 0; list-style: none; }
+.org .org__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-6); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.org__legend li { display: flex; align-items: center; gap: var(--space-2); }
+.org__swatch { flex: none; width: 1rem; height: 1rem; border-radius: 4px; }
+.org__swatch--line, .org__swatch--dash { width: 1.75rem; height: 0; border-radius: 0; border-top: 2px solid var(--line); }
+.org__swatch--dash { border-top: 2px dashed var(--dash); }
+.org__swatch--lead { background: linear-gradient(160deg, var(--teal-600), var(--teal-700)); }
+.org__swatch--iva { background: var(--iva); }
+.org__swatch--asset { border: 2px solid var(--teal-500); background: var(--teal-050); }
 .org__lead { display: flex; flex-direction: column; align-items: center; }
 .org__box { width: min(24rem, 100%); overflow: hidden; border: 1.5px solid var(--teal-500); border-radius: var(--radius-md); background: var(--color-surface); text-align: center; box-shadow: var(--shadow-sm); }
 .org__role { padding: var(--space-2) var(--space-4); background: linear-gradient(160deg, var(--teal-600), var(--teal-700)); color: #fff; font-family: var(--font-heading); font-size: var(--fs-md); font-weight: 800; }
 .org__name { padding: var(--space-3) var(--space-4); font-weight: 600; }
+/* Top row: Result Manager and Project Lead side by side, joined; the line down to the Workstream Lead starts between them */
+.org__top { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 20rem)); justify-content: center; column-gap: var(--space-7); width: 100%; }
+.org__top .org__box { width: 100%; }
+.org__top::after { content: ""; position: absolute; top: 50%; left: calc(50% - var(--space-7) / 2); width: var(--space-7); margin-top: -1px; border-top: 2px solid var(--line); }
+.org__top::before { content: ""; position: absolute; top: 50%; bottom: 0; left: 50%; margin-left: -1px; border-left: 2px solid var(--line); }
 .org__lead > ul { position: relative; display: flex; justify-content: center; width: 100%; padding-top: calc(var(--drop) * 2); }
 .org__lead > ul::before { content: ""; position: absolute; top: 0; left: 50%; height: calc(var(--drop) * 2); margin-left: -1px; border-left: 2px solid var(--line); }
 .org__lead > ul > li { width: 100%; }
-.org__lead > .org__teams { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+@media (max-width: 480px) {
+  .org__top { column-gap: var(--space-5); }
+  .org__top::after { left: calc(50% - var(--space-5) / 2); width: var(--space-5); }
+}
+/* Project teams: 5 rows per team (head, lead | link | technical SMEs, asset SMEs), lined up across teams with subgrid.
+   Rows 1-2 are the lead card (solid, on the reporting line); rows 4-5 the dashed card of supporters. */
+.org__lead > .org__teams { display: grid; grid-template-columns: 1fr; gap: var(--space-6) var(--space-4); }
 @media (min-width: 560px) { .org__lead > .org__teams { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 820px) { .org__lead > .org__teams { grid-template-columns: repeat(3, 1fr); } }
-.org-team { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
-.org-team__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-3); border-radius: var(--radius-md) var(--radius-md) 0 0; background: linear-gradient(160deg, var(--teal-600), var(--teal-700)); color: #fff; text-align: center; }
+.org-team { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+.org-team__card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; border: 1.5px solid var(--teal-500); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.org-team__head { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-3); border-radius: calc(var(--radius-md) - 2px) calc(var(--radius-md) - 2px) 0 0; background: linear-gradient(160deg, var(--teal-600), var(--teal-700)); color: #fff; text-align: center; }
 .org-team__code { font-family: var(--font-heading); font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
 .org-team__name { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 500; line-height: 1.35; letter-spacing: 0; color: rgba(255, 255, 255, 0.94); }
-.org-team__body { padding: var(--space-3) var(--space-3) var(--space-4); border: 1.5px solid var(--teal-400); border-top: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); background: var(--color-surface); text-align: center; }
+.org-team__group { padding: var(--space-3); text-align: center; }
+/* The dashed "Supports" link between the lead card and the supporters (helping the team, not reporting to it) */
+.org-team__link { position: relative; display: flex; align-items: center; justify-content: center; min-height: 3.25rem; margin: 0; }
+.org-team__link::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; margin-left: -1px; border-left: 2px dashed var(--dash); }
+.org-team__link span { position: relative; padding: 0.1em 0.75em; border: 1px dashed var(--dash); border-radius: 999px; background: var(--color-surface); font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); }
+.org-team__help { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; overflow: hidden; border: 2px dashed var(--dash); border-radius: var(--radius-md); background: var(--color-surface); }
+.org-team__group--tech { background: var(--iva-050); }
+.org-team__group--tech .org-team__label { color: var(--iva); }
+.org-team__group--asset { border-top: 2px dashed var(--teal-100); background: var(--teal-050); }
+.org-team__group--asset .org-team__label { color: var(--teal-800); }
 .org-team__label { margin-bottom: var(--space-1); font-family: var(--font-heading); font-size: var(--fs-sm); font-weight: 800; }
 .org-team__people { font-size: var(--fs-sm); line-height: 1.4; color: var(--color-text-muted); }
+.org-team__group--lead .org-team__people { font-weight: 600; color: var(--color-text); }
 .org-team__people + .org-team__people { margin-top: var(--space-1); }
 .org-team__people--tbc { font-style: italic; }
 .org-team__org { display: block; font-size: var(--fs-xs); opacity: 0.8; }
-/* End user reps + resource persons: shared by all 6 projects, one full-width panel each under the teams */
-.org__shared { display: grid; gap: var(--space-4); width: 100%; margin-top: var(--space-6); }
+.org-team__region { display: table; margin: var(--space-3) auto var(--space-1); padding: 0.05em 0.6em; border-radius: 999px; background: var(--teal-100); font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.06em; color: var(--teal-800); }
+.org-team__label + .org-team__region { margin-top: var(--space-1); }
+/* People supporting all 6 projects: one full-width dashed panel each under the tree (off the reporting line) */
+.org__shared { display: grid; gap: var(--space-4); width: 100%; margin-top: var(--space-7); }
 .org__shared-label { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-700); }
-.org__shared-label::before, .org__shared-label::after { content: ""; flex: 1; border-top: 2px dashed var(--teal-400); }
-.org-pool { overflow: hidden; border: 1.5px solid var(--teal-400); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); }
-.org-pool__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4); background: linear-gradient(160deg, var(--teal-600), var(--teal-700)); color: #fff; }
+.org__shared-label::before, .org__shared-label::after { content: ""; flex: 1; border-top: 2px dashed var(--dash); }
+.org-pool { overflow: hidden; border: 2px dashed var(--dash); border-radius: var(--radius-md); background: var(--color-surface); }
+.org-pool__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-4); background: var(--teal-050); color: var(--teal-900); }
 .org-pool__title { font-family: var(--font-heading); font-size: var(--fs-md); font-weight: 800; color: inherit; }
-.org-pool__count { padding: 0.15em 0.7em; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font-size: var(--fs-xs); font-weight: 700; }
-.org-pool--resource { border-color: var(--teal-100); }
-.org-pool--resource .org-pool__head { background: var(--teal-050); color: var(--teal-800); }
-.org-pool--resource .org-pool__count { background: var(--teal-100); }
+.org-pool__count { padding: 0.15em 0.7em; border-radius: 999px; background: var(--teal-100); font-size: var(--fs-xs); font-weight: 700; color: var(--teal-800); }
+.org-pool--iva { border-color: #b59ad2; }
+.org-pool--iva .org-pool__head { background: var(--iva-050); color: var(--iva); }
+.org-pool--iva .org-pool__count { background: var(--iva-100); color: var(--iva); }
+.org-pool--iva .org-pool__list li { border-left-color: var(--iva-100); }
 .org .org-pool__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space-2) var(--space-4); padding: var(--space-4); }
 .org-pool__list li { display: flex; flex-direction: column; justify-content: center; padding: var(--space-1) var(--space-3); border-left: 3px solid var(--teal-100); }
 .org-pool__name { font-size: var(--fs-sm); font-weight: 600; color: var(--color-text); }
 .org-pool__org { font-size: var(--fs-xs); color: var(--color-text-muted); }
-.org-team__group + .org-team__group { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--teal-100); }
-/* Result Manager + Lead Integrator: a pair under the Workstream Lead; the main line runs between them */
-.org__lead > .org__support { display: grid; grid-template-columns: repeat(2, minmax(0, 16rem)); justify-content: center; column-gap: var(--space-7); }
-.org__lead > .org__support::before { height: 100%; }
-.org__support > li { position: relative; display: flex; justify-content: center; }
-.org__support > li::after { content: ""; position: absolute; top: 50%; width: calc(var(--space-7) / 2); border-top: 2px solid var(--line); }
-.org__support > li:first-child::after { left: 100%; }
-.org__support > li:last-child::after { right: 100%; }
-.org__box--support { border-color: var(--teal-400); }
-.org__box--support .org__role { padding-inline: var(--space-2); background: var(--teal-050); color: var(--teal-800); font-size: var(--fs-base); }
-.org__box--support .org__name { padding: var(--space-2) var(--space-3); font-size: var(--fs-sm); }
-@media (max-width: 480px) { .org__lead > .org__support { column-gap: var(--space-5); } .org__support > li::after { width: calc(var(--space-5) / 2); } }
+.org-pool__regions { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4) var(--space-5); padding: var(--space-4); }
+.org-pool__region-name { display: inline-block; margin-bottom: var(--space-2); padding: 0.1em 0.65em; border-radius: 999px; background: var(--teal-100); font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.06em; color: var(--teal-800); }
+.org .org-pool__regions .org-pool__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding: 0; }
 @media (min-width: 1100px) {
   .org__lead > .org__teams { grid-template-columns: repeat(6, 1fr); }
   .org__lead > .org__teams::before { height: var(--drop); }
-  .org__lead > .org__teams::after { /* the bar joining the six teams, from the first card's centre to the last's */
+  .org__lead > .org__teams::after { /* the bar joining the six project leads, from the first card's centre to the last's */
     content: ""; position: absolute; top: var(--drop); left: calc((100% - 5 * var(--space-4)) / 12); right: calc((100% - 5 * var(--space-4)) / 12);
     margin-top: -1px; border-top: 2px solid var(--line);
   }
-  .org-team::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: var(--drop); margin-left: -1px; border-left: 2px solid var(--line); }
+  .org-team::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: calc(var(--drop) + 1.5px); margin-left: -1px; border-left: 2px solid var(--line); }
 }
-
 @media (max-width: 720px) {
   .gantt { --track-start: 0px; padding: var(--space-4) var(--space-4) var(--space-7); }
   .gantt__row { grid-template-columns: 1fr; row-gap: var(--space-1); padding-block: var(--space-3); }
